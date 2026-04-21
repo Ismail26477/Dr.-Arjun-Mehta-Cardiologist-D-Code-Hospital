@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide scrollbar across browsers while keeping scroll functionality */
+@layer base {
+  html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Deep medical blue */
+    --primary: 217 89% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 89% 60%;
+
+    /* Soft teal */
+    --secondary: 162 73% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* CTA orange */
+    --accent: 25 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 25 100% 60%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 90%;
+    --input: 215 25% 90%;
+    --ring: 217 89% 45%;
+
+    --radius: 0.9375rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(217 89% 45%) 0%, hsl(200 85% 50%) 50%, hsl(162 73% 46%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(25 100% 50%), hsl(15 100% 55%));
+    --gradient-soft: linear-gradient(180deg, hsl(210 40% 98%), hsl(217 60% 96%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(217 89% 45% / 0.08);
+    --shadow-elegant: 0 10px 40px -10px hsl(217 89% 45% / 0.18);
+    --shadow-glow: 0 0 50px hsl(217 89% 60% / 0.3);
+    --shadow-cta: 0 8px 25px -8px hsl(25 100% 50% / 0.5);
+    --shadow-card: 0 2px 12px -2px hsl(222 47% 11% / 0.06);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 217 89% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 89% 60%;
+    --primary-foreground: 222 47% 6%;
+    --primary-glow: 217 89% 70%;
+
+    --secondary: 162 73% 50%;
+    --secondary-foreground: 222 47% 6%;
+
+    --muted: 217 32% 15%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 25 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 18%;
+    --input: 217 32% 18%;
+    --ring: 217 89% 60%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(217 89% 35%) 0%, hsl(200 85% 40%) 50%, hsl(162 73% 36%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(222 47% 6%), hsl(217 40% 10%));
+    --gradient-card: linear-gradient(145deg, hsl(222 47% 9%), hsl(222 47% 11%));
+
+    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-elegant: 0 10px 40px -10px hsl(0 0% 0% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-cta { background: var(--gradient-cta); }
+  .gradient-soft { background: var(--gradient-soft); }
+  .gradient-card { background: var(--gradient-card); }
+  .gradient-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-cta { box-shadow: var(--shadow-cta); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .transition-smooth { transition: var(--transition-smooth); }
+}
+
+html { scroll-behavior: smooth; }
